@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCAS Study – Healthy Volunteers Needed</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f5f0eb;
+    font-family: 'DM Sans', sans-serif;
+    color: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+
+  .page {
+    width: 680px;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 8px 60px rgba(0,0,0,0.12);
+    position: relative;
+  }
+
+  /* Decorative top stripe */
+  .top-stripe {
+    height: 8px;
+    background: linear-gradient(90deg, #00695c 0%, #00897b 50%, #26a69a 100%);
+  }
+
+  .header {
+    background: #00695c;
+    color: #fff;
+    padding: 48px 56px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.06);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    right: 40px;
+    bottom: -80px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 30px solid rgba(255,255,255,0.05);
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 16px;
+  }
+
+  .headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .headline em {
+    font-style: italic;
+    color: #b2dfdb;
+  }
+
+  .subheadline {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+    max-width: 420px;
+  }
+
+  /* Reward badge */
+  .reward-badge {
+    position: absolute;
+    top: 40px;
+    right: 56px;
+    background: #fff;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    z-index: 2;
+  }
+
+  .reward-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: #00695c;
+    line-height: 1;
+  }
+
+  .reward-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #555;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Body content */
+  .body {
+    padding: 44px 56px;
+  }
+
+  .intro-text {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: 36px;
+    border-left: 3px solid #26a69a;
+    padding-left: 18px;
+  }
+
+  /* What's involved section */
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #00897b;
+    margin-bottom: 20px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .step-card {
+    background: #f0faf8;
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+    border: 1px solid #b2dfdb;
+  }
+
+  .step-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #00695c;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  /* Who we need */
+  .who-box {
+    background: #1a1a2e;
+    color: #fff;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .who-icon-wrap {
+    flex-shrink: 0;
+    font-size: 36px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .who-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #b2dfdb;
+  }
+
+  .who-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .who-list li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    padding: 4px 0;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .who-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #4db6ac;
+    font-weight: 700;
+  }
+
+  /* Time commitment */
+  .time-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 36px;
+  }
+
+  .time-icon { font-size: 24px; }
+
+  .time-text {
+    font-size: 14px;
+    color: #5d4037;
+    line-height: 1.5;
+  }
+
+  .time-text strong { color: #e65100; }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid #e8e8e8;
+    margin-bottom: 32px;
+  }
+
+  /* Contact */
+  .contact-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  .contact-block h3 {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #00897b;
+    margin-bottom: 12px;
+  }
+
+  .contact-line {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .contact-line .icon { color: #00897b; }
+
+  .investigator-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+
+  .mater-logo-block {
+    text-align: right;
+  }
+
+  .mater-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #00695c;
+    line-height: 1.1;
+  }
+
+  .mater-sub {
+    font-size: 11px;
+    color: #888;
+    font-weight: 400;
+    margin-top: 3px;
+  }
+
+  /* Footer */
+  .footer {
+    background: #f0faf8;
+    padding: 14px 56px;
+    border-top: 1px solid #b2dfdb;
+    font-size: 10.5px;
+    color: #777;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-stripe"></div>
+
+  <div class="header">
+    <div class="eyebrow">Research Participation Opportunity — Mater Young Adult Health Centre</div>
+    <h1 class="headline">Are you a<br><em>healthy young adult?</em><br>We need you.</h1>
+    <p class="subheadline">Help us improve diagnosis of Mast Cell Activation Syndrome — a condition that often goes undetected in young Australians.</p>
+    <div class="reward-badge">
+      <span class="reward-amount">$100</span>
+      <span class="reward-label">Gift Voucher</span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <p class="intro-text">
+      We're recruiting <strong>healthy volunteers</strong> to take part in a clinical research study investigating how Mast Cell Activation Syndrome (MCAS) can be better diagnosed in young people. Your participation as a healthy control is essential to making this research possible.
+    </p>
+
+    <div class="section-label">What's Involved — Just One Visit</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-icon">🩺</span>
+        <div class="step-title">Clinical Interview</div>
+        <div class="step-desc">A brief structured interview with a clinician about your health history</div>
+      </div>
+      <div class="step-card">
+        <span class="step-icon">📋</span>
+        <div class="step-title">Questionnaires</div>
+        <div class="step-desc">Simple self-report forms about your health and wellbeing</div>
+      </div>
+      <div class="step-card">
+        <span class="step-icon">🔬</span>
+        <div class="step-title">Blood &amp; Urine Tests</div>
+        <div class="step-desc">A single blood draw and urine sample collected at Mater Pathology</div>
+      </div>
+    </div>
+
+    <div class="who-box">
+      <div class="who-icon-wrap">👤</div>
+      <div class="who-text">
+        <h3>Who We're Looking For</h3>
+        <ul class="who-list">
+          <li>Young adults in generally good health</li>
+          <li>No current diagnosis of Mast Cell Activation Syndrome</li>
+          <li>No complex multi-system health conditions</li>
+          <li>Able to attend one appointment at Mater Young Adult Health Centre, South Brisbane</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="time-row">
+      <span class="time-icon">⏱</span>
+      <div class="time-text">
+        Your total time commitment is just <strong>approximately 60 minutes</strong> — a single visit, no follow-up appointments required for healthy controls. You will receive a <strong>$100 gift voucher</strong> to thank you for your time.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="contact-section">
+      <div class="contact-block">
+        <h3>Interested? Contact Us</h3>
+        <div class="investigator-name">Prof. Simon Denny</div>
+        <div class="contact-line"><span class="icon">✉</span> Simon.denny@mater.org.au</div>
+        <div class="contact-line"><span class="icon">📞</span> (07) 3163 7123</div>
+        <div class="contact-line"><span class="icon">📍</span> Mater Young Adult Health Centre, South Brisbane</div>
+      </div>
+      <div class="mater-logo-block">
+        <div class="mater-name">Mater<br>Misericordiae</div>
+        <div class="mater-sub">Funded by the Mater Foundation<br>Ethics approved by Mater HREC</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    This study has been approved by the Human Research Ethics Committee, Mater Misericordiae Ltd. Participation is entirely voluntary and you may withdraw at any time without affecting your care. All data is stored securely and your identity will remain confidential.
+  </div>
+</div>
+</body>
+</html>
